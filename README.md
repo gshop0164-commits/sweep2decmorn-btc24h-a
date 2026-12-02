@@ -15,14 +15,14 @@ On 1-minute bars cbBTC spends most of its time wiggling in a tight band and
 repeatedly dipping below its own 2-hour anchor, then drifting back. Senja
 Pulih ("dusk recovery") buys those dips and sells the reversion:
 
-- **Anchor:** a rolling 120-bar VWAP built from typical price `(h + l + c) / 3`.
-- **Entry, tranche 1:** price at least 45 bps below the anchor **and** RSI(14)
-  at or below 40, **and** price still above its 480-bar trend — no catching
-  knives in a falling tape. Size: 60% of equity.
-- **Entry, tranche 2:** if the dip deepens past 80 bps below the anchor with
-  RSI still at or below 45, top up to 100% of equity.
-- **Exit:** price reverts to 10 bps above the anchor, or RSI reaches 62, or
-  +55 bps take-profit, or −90 bps stop-loss, or a 240-bar time stop.
+- **Anchor:** a rolling 90-bar VWAP built from typical price `(h + l + c) / 3`.
+- **Entry:** price at least 40 bps below the anchor **and** RSI(14) at or
+  below 40. One full-equity tranche — no averaging down.
+- **Exit:** +120 bps take-profit measured against the average fill price, or
+  a wide −150 bps tail stop-loss, or a 240-bar time stop. Exits are measured
+  against the entry price, never against the moving anchor: the anchor drifts
+  down during a down-leg, so an anchor-based exit fires while the price is
+  still below the entry (measured on the dev window — it lost money).
 - **Cooldown:** 15 bars after every exit before a new entry.
 
 Long only, at most one open position, at most one order per reply, fully
